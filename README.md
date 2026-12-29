@@ -46,7 +46,7 @@ pnpm run typecheck && pnpm run build:prod
 node dist/src/cli.js --demo
 ```
 
-## Official Web Export Paths (Verified)
+## Official Web Export Paths (Verified Dec 2026)
 
 | Platform | Source flag | Official export path | Important note |
 | :--- | :--- | :--- | :--- |
@@ -54,6 +54,8 @@ node dist/src/cli.js --demo
 | **Claude** | `claude-export` | Bottom-left profile -> `Settings` -> `Privacy` -> `Export data` | Emailed link expires in 24 hours; Team/Enterprise require an organization owner. |
 | **Gemini** | `gemini-takeout` | `takeout.google.com` -> Deselect all -> **`My Activity`** -> `All activity data included` -> check **only `Gemini Apps`** | The standalone top-level `Gemini` checkbox only exports Gems configs, **not** chat logs. |
 | **Grok** | `grok-export` | `grok.com` -> Profile -> `Settings` -> `Data Controls` -> `Export Account Data` | Emails a full-account `.json` archive (no single-chat export button). |
+
+*Menu labels may change over time — check the platform's latest official help page if a path above no longer matches.*
 
 ## AI Agent Skill (`SKILL.md`)
 

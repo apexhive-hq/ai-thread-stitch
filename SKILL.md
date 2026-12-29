@@ -37,12 +37,14 @@ When a user has not exported ChatGPT, Claude, Gemini, or Grok history yet, **ask
 - **Option A (Manual official export — safest default)**: Share the verified steps below and wait for the user to hand you the downloaded file path.
 - **Option B (AI opens the official export page)**: Only after explicit user confirmation and if browser tools are available, navigate to the official export page. Re-confirm the `--account` label before submitting an export request or downloading files.
 
-### Verified Official Export Paths
+### Verified Official Export Paths (as of Dec 2026)
 - **ChatGPT**: Profile icon -> `Settings` -> `Data controls` -> `Export data` -> `Export`. Open the emailed link within 24 hours to download `.zip`. *(Business/Enterprise workspaces do not have self-service export.)*
 - **Claude**: Bottom-left profile icon -> `Settings` -> `Privacy` -> `Export data`. Select range if needed; link expires in 24 hours. *(Team/Enterprise exports require an organization owner.)*
 - **Gemini (Google Takeout — avoid the Gems trap)**: Go to `https://takeout.google.com` -> click **Deselect all** -> check **`My Activity`** -> click **`All activity data included`** -> **Deselect all** -> check **only `Gemini Apps`** -> OK.
   *(Important: the standalone top-level `Gemini` checkbox only exports Gems configurations and contains zero chat logs. If "Keep Activity" was off, the export will be empty.)*
 - **Grok**: `https://grok.com` -> top-right profile icon -> `Settings` -> `Data Controls` -> `Export Account Data`. xAI emails a raw `.json` archive (full account only; no single-chat export button).
+
+*Note: Platform menus change over time. If a user reports that any path above is outdated or missing, search for that platform's latest official export instructions instead of repeating these steps.*
 
 ## Safety Guardrails
 1. **Hard red lines (never violate)**: Never read, extract, or steal cookies or session tokens; never bypass login, 2FA, or CAPTCHAs; never send unredacted chat logs or secrets to external services. Hand login/2FA/CAPTCHA screens directly back to the user.

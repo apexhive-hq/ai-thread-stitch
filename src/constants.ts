@@ -1,9 +1,10 @@
+import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-export const PACKAGE_NAME = 'chatatlas';
+export const PACKAGE_NAME = 'ai-thread-stitch';
 export const PACKAGE_VERSION = '1.0.0';
-export const MCP_NAME = 'io.github.apexhive-hq/chatatlas';
+export const MCP_NAME = 'io.github.apexhive-hq/ai-thread-stitch';
 
 export const MAX_FILE_BYTES = 32 * 1024 * 1024;
 export const MAX_ZIP_ENTRIES = 2000;
@@ -41,9 +42,14 @@ export function resolveAtlasDir(explicitDir?: string): string {
   if (explicitDir && explicitDir.trim()) {
     return resolve(explicitDir.trim());
   }
-  const envDir = process.env.CHATATLAS_DIR;
+  const envDir = process.env.AI_THREAD_STITCH_DIR || process.env.CHATATLAS_DIR;
   if (envDir && envDir.trim()) {
     return resolve(envDir.trim());
   }
-  return join(homedir(), '.chatatlas');
+  const primary = join(homedir(), '.ai-thread-stitch');
+  const legacy = join(homedir(), '.chatatlas');
+  if (!existsSync(primary) && existsSync(legacy)) {
+    return legacy;
+  }
+  return primary;
 }

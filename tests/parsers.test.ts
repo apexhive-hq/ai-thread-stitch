@@ -59,7 +59,7 @@ function buildMinimalZip(entries: Array<{ name: string; content: string; deflate
 }
 
 test('parses all supported agent & web export formats + ZIP + Cursor sqlite', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-parsers-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-parsers-'));
   try {
     const atlasDir = join(root, 'atlas');
     const srcDir = join(root, 'sources');
@@ -202,7 +202,7 @@ test('zip reader rejects zip-slip traversal paths', () => {
 });
 
 test('auto-detects and parses real Antigravity transcript schema with source/type fields and nested logs path', () => {
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-ag-schema-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-ag-schema-'));
   try {
     const convId = '49fd85e7-demo-conv-0001';
     const logDir = join(root, convId, '.system_generated', 'logs');

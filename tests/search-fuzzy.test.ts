@@ -12,7 +12,7 @@ import { finalizeSession } from '../src/parsers/common.js';
 import { buildTolerantFtsQuery } from '../src/tokenize.js';
 
 test('tolerant fuzzy search handles punctuation, partial clues, CJK, and filters', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-fuzzy-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-fuzzy-'));
   try {
     // Verify FTS5 query sanitizer never fails on arbitrary punctuation/operators
     const noisy = buildTolerantFtsQuery('AND "foo-bar": (test*) NOT something?!');
@@ -68,7 +68,7 @@ test('tolerant fuzzy search handles punctuation, partial clues, CJK, and filters
 });
 
 test('hybrid RRF ranks semantically aligned chapter via loopback mock embedding endpoint', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-embed-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-embed-'));
   const server = createServer(async (req, res) => {
     const chunks: Buffer[] = [];
     for await (const c of req) chunks.push(Buffer.isBuffer(c) ? c : Buffer.from(c));

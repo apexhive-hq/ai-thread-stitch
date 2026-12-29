@@ -18,13 +18,13 @@ function runCliSync(args, cwd = root) {
 
 // 1. --help & --version
 const helpOut = runCliSync(['--help']);
-assert.match(helpOut, /chatatlas 1\.0\.0/);
+assert.match(helpOut, /ai-thread-stitch 1\.0\.0/);
 assert.match(helpOut, /stitch <query>/);
 const verOut = runCliSync(['--version']).trim();
 assert.equal(verOut, '1.0.0');
 
 // 2. --demo from an empty directory leaves 0 leftover files
-const emptyDir = mkdtempSync(join(tmpdir(), 'chatatlas-empty-'));
+const emptyDir = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-empty-'));
 try {
   const demoOut = runCliSync(['--demo', '--json'], emptyDir);
   const parsed = JSON.parse(demoOut);
@@ -39,7 +39,7 @@ try {
 }
 
 // 3. Real CLI lifecycle: init -> import -> sync -> search -> stitch -> export -> doctor -> mcp --scope company
-const workDir = mkdtempSync(join(tmpdir(), 'chatatlas-e2e-'));
+const workDir = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-e2e-'));
 try {
   const atlasDir = join(workDir, 'atlas');
   const coDir = join(workDir, 'co');
@@ -175,4 +175,4 @@ try {
   rmSync(workDir, { recursive: true, force: true });
 }
 
-process.stdout.write('chatatlas E2E passed cleanly.\n');
+process.stdout.write('ai-thread-stitch E2E passed cleanly.\n');

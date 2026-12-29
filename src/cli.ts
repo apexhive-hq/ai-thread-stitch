@@ -126,7 +126,7 @@ function validateSourceFlag(raw?: string): SourceType | undefined {
 async function main(): Promise<number> {
   const rawArgv = process.argv.slice(2);
   if (rawArgv.length === 0) {
-    process.stderr.write('Error: missing command. Run `chatatlas --help` for usage.\n');
+    process.stderr.write('Error: missing command. Run `ai-thread-stitch --help` for usage.\n');
     return 2;
   }
 
@@ -159,7 +159,7 @@ async function main(): Promise<number> {
     } else {
       process.stdout.write(
         [
-          'chatatlas --demo',
+          'ai-thread-stitch --demo',
           '',
           `1) Sync & Dedup: inserted=${res.syncFirst.sessionsInserted}, chapters=${res.syncFirst.chaptersIndexed}, re-sync unchanged=${res.syncSecond.sessionsUnchanged}`,
           `2) Fuzzy Partial-Clue Search (company scope): ${res.fuzzyHitsCount} chapter hit(s)`,
@@ -178,7 +178,7 @@ async function main(): Promise<number> {
 
   const cmd = positionals[0];
   if (!cmd) {
-    process.stderr.write('Error: missing command. Run `chatatlas --help` for usage.\n');
+    process.stderr.write('Error: missing command. Run `ai-thread-stitch --help` for usage.\n');
     return 2;
   }
 
@@ -194,7 +194,7 @@ async function main(): Promise<number> {
         if (asJson) process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
         else {
           process.stdout.write(
-            `Initialized ChatAtlas at ${res.atlasDir}\nDatabase: ${res.dbPath}\nAuto-discovered local sources: ${res.discovered} (total registered: ${res.sourcesCount})\n`,
+            `Initialized ai-thread-stitch at ${res.atlasDir}\nDatabase: ${res.dbPath}\nAuto-discovered local sources: ${res.discovered} (total registered: ${res.sourcesCount})\n`,
           );
         }
         return 0;
@@ -464,7 +464,7 @@ async function main(): Promise<number> {
           if (asJson) process.stdout.write(`${JSON.stringify(stats, null, 2)}\n`);
           else {
             process.stdout.write(
-              `ChatAtlas Stats: sources=${stats.totalSources}, sessions=${stats.totalSessions}, chapters=${stats.totalChapters}, turns=${stats.totalTurns}, redactedTurns=${stats.secretBearingTurns}, embeddedChapters=${stats.embeddedChapters}\n`,
+              `ai-thread-stitch Stats: sources=${stats.totalSources}, sessions=${stats.totalSessions}, chapters=${stats.totalChapters}, turns=${stats.totalTurns}, redactedTurns=${stats.secretBearingTurns}, embeddedChapters=${stats.embeddedChapters}\n`,
             );
             for (const a of stats.byAccount) {
               process.stdout.write(`  account=${a.accountTag}: sessions=${a.sessions}, turns=${a.turns}\n`);
@@ -484,7 +484,7 @@ async function main(): Promise<number> {
         if (asJson) process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
         else {
           process.stdout.write(
-            `ChatAtlas Doctor: ok=${report.ok}, node=${report.nodeVersion}, fts5=${report.fts5Ok}, db=${report.dbPath}, sessions=${report.stats.totalSessions}, chapters=${report.stats.totalChapters}\n`,
+            `ai-thread-stitch Doctor: ok=${report.ok}, node=${report.nodeVersion}, fts5=${report.fts5Ok}, db=${report.dbPath}, sessions=${report.stats.totalSessions}, chapters=${report.stats.totalChapters}\n`,
           );
         }
         return report.ok ? 0 : 1;
@@ -496,7 +496,7 @@ async function main(): Promise<number> {
       }
 
       default:
-        process.stderr.write(`Error: unknown command "${cmd}". Run \`chatatlas --help\`.\n`);
+        process.stderr.write(`Error: unknown command "${cmd}". Run \`ai-thread-stitch --help\`.\n`);
         return 2;
     }
   } catch (err) {

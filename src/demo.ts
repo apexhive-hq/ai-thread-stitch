@@ -26,7 +26,7 @@ export interface DemoRunResult {
 }
 
 export async function runDemoWalkthrough(): Promise<DemoRunResult> {
-  const workDir = mkdtempSync(join(tmpdir(), 'chatatlas-demo-'));
+  const workDir = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-demo-'));
   try {
     const atlasDir = join(workDir, 'atlas');
     const fixturesDir = join(workDir, 'fixtures');

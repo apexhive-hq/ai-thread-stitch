@@ -1,17 +1,17 @@
 {
-  "name": "chatatlas",
-  "mcpName": "io.github.apexhive-hq/chatatlas",
+  "name": "ai-thread-stitch",
+  "mcpName": "io.github.apexhive-hq/ai-thread-stitch",
   "version": "1.0.0",
   "description": "Local-first unified search, A->B->C->A topic chaptering & stitching, and zero-leak stdio MCP server across AI chats, coding agents, and multiple accounts.",
   "license": "MIT",
   "author": "ApexHive Labs <apexhive.hq@proton.me>",
-  "homepage": "https://github.com/apexhive-hq/chatatlas",
+  "homepage": "https://github.com/apexhive-hq/ai-thread-stitch",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/apexhive-hq/chatatlas.git"
+    "url": "git+https://github.com/apexhive-hq/ai-thread-stitch.git"
   },
   "bugs": {
-    "url": "https://github.com/apexhive-hq/chatatlas/issues"
+    "url": "https://github.com/apexhive-hq/ai-thread-stitch/issues"
   },
   "engines": {
     "node": ">=24.0.0"
@@ -26,13 +26,14 @@
     }
   },
   "bin": {
-    "chatatlas": "dist/src/cli.js",
-    "chatatlas-mcp": "dist/src/mcp-bin.js"
+    "ai-thread-stitch": "dist/src/cli.js",
+    "ai-thread-stitch-mcp": "dist/src/mcp-bin.js"
   },
   "files": [
     "dist/src",
     "LICENSE",
     "README.md",
+    "SKILL.md",
     "SECURITY.md",
     "CHANGELOG.md",
     "server.json"

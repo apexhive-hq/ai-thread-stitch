@@ -62,7 +62,7 @@ export function initAtlas(params: {
   if (!existsSync(readmeHintPath)) {
     writeFileSync(
       readmeHintPath,
-      'Create per-account folders here (e.g. personal/, company/) and run: chatatlas import <folder> --account <tag>\n',
+      'Create per-account folders here (e.g. personal/, company/) and run: ai-thread-stitch import <folder> --account <tag>\n',
       'utf8',
     );
   }

@@ -10,14 +10,14 @@ const root = join(import.meta.dirname, '..', '..');
 test('package metadata, server.json, LICENSE, SECURITY.md, and CHANGELOG.md match v1.0.0', () => {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as Record<string, unknown>;
   const srv = JSON.parse(readFileSync(join(root, 'server.json'), 'utf8')) as Record<string, unknown>;
-  assert.equal(pkg.name, 'chatatlas');
+  assert.equal(pkg.name, 'ai-thread-stitch');
   assert.equal(pkg.version, '1.0.0');
   assert.equal(pkg.license, 'MIT');
   assert.equal(pkg.dependencies, undefined);
-  assert.equal(srv.name, 'io.github.apexhive-hq/chatatlas');
+  assert.equal(srv.name, 'io.github.apexhive-hq/ai-thread-stitch');
   assert.equal(srv.version, '1.0.0');
 
-  for (const doc of ['LICENSE', 'README.md', 'SECURITY.md', 'CHANGELOG.md', '.github/workflows/ci.yml']) {
+  for (const doc of ['LICENSE', 'README.md', 'SKILL.md', 'SECURITY.md', 'CHANGELOG.md', '.github/workflows/ci.yml']) {
     assert.equal(existsSync(join(root, doc)), true, `missing ${doc}`);
   }
   const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
@@ -49,6 +49,7 @@ test('source and public docs contain zero private paths or unlocalized English d
   };
   const englishDocs = [
     join(root, 'README.md'),
+    join(root, 'SKILL.md'),
     join(root, 'SECURITY.md'),
     join(root, 'CHANGELOG.md'),
   ];
@@ -76,5 +77,6 @@ test('npm pack --dry-run ships only clean runtime & doc files', () => {
   const names = files.map((f: { path: string }) => f.path);
   assert.ok(names.includes('dist/src/cli.js'));
   assert.ok(names.includes('dist/src/mcp-bin.js'));
+  assert.ok(names.includes('SKILL.md'));
   assert.equal(names.some((n: string) => n.startsWith('tests/') || n.startsWith('scripts/') || n.startsWith('.github/')), false);
 });

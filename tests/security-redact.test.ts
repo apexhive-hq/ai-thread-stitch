@@ -28,7 +28,7 @@ test('redacts tokens, auth headers, URI credentials, PEM keys, and user paths wh
   assert.ok(redacted.text.includes('[REDACTED]'));
   assert.ok(redacted.text.includes('<HOME>'));
 
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-redact-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-redact-'));
   try {
     const db = new AtlasDb(root);
     const session = finalizeSession({

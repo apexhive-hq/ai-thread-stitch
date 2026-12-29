@@ -9,7 +9,7 @@ import { AtlasDb } from '../src/db.js';
 import { finalizeSession } from '../src/parsers/common.js';
 
 test('segments A -> B -> C -> A thread cleanly and folds B/C during stitch', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-stitch-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-stitch-'));
   try {
     const db = new AtlasDb(root);
     const t0 = Date.parse('2026-12-05T08:00:00Z');
@@ -75,7 +75,7 @@ test('segments A -> B -> C -> A thread cleanly and folds B/C during stitch', asy
 });
 
 test('splits fast 1-2 min gap A -> B -> C (2 turns) -> A thread without file paths and indexes 200 turns quickly', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-fast-stitch-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-fast-stitch-'));
   try {
     const t0 = Date.parse('2026-12-16T10:00:00Z');
     const mk = (m: number, role: 'user' | 'assistant', content: string) => ({

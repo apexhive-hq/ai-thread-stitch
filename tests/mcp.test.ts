@@ -13,7 +13,7 @@ const SECRET_CO = 'sk-ant-companydemo1122334455667788';
 const SECRET_PER = 'sk-personaldemo998877665544332211';
 
 test('MCP tools redact secrets and strictly enforce --scope isolation', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'chatatlas-mcp-'));
+  const root = mkdtempSync(join(tmpdir(), 'ai-thread-stitch-mcp-'));
   try {
     const db = new AtlasDb(root);
     const co = finalizeSession({
@@ -145,7 +145,7 @@ test('MCP tools redact secrets and strictly enforce --scope isolation', async ()
       child.stdin.end(packet);
     });
     assert.match(replyRaw, /^Content-Length: \d+\r\n\r\n\{/);
-    assert.match(replyRaw, /"name":"chatatlas"/);
+    assert.match(replyRaw, /"name":"ai-thread-stitch"/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

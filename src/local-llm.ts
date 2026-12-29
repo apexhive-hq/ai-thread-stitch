@@ -106,7 +106,7 @@ export async function askLocalModel(params: {
   const base = validateModelEndpoint(params.config.endpoint, params.config.allowRemote);
   const model = params.config.chatModel || 'qwen2.5:7b';
   const systemPrompt =
-    'You are ChatAtlas local assistant. Answer concisely using ONLY the provided stitched conversation excerpts. Always cite the exact coordinates ([account], source, date, and turn range) when referencing any fact. Never fabricate details.';
+    'You are ai-thread-stitch local assistant. Answer concisely using ONLY the provided stitched conversation excerpts. Always cite the exact coordinates ([account], source, date, and turn range) when referencing any fact. Never fabricate details.';
   const userPrompt = `Question: ${params.question}\n\nStitched History Context:\n${params.contextMarkdown}`;
 
   if (params.config.provider === 'ollama') {

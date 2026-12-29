@@ -9,10 +9,10 @@ accounts. Runs offline on Node >= 24 (node:sqlite) with optional local LLM
 bindings (Ollama / LM Studio).
 
 Usage:
-  chatatlas <command> [options]
-  chatatlas --demo
-  chatatlas --help
-  chatatlas --version
+  ai-thread-stitch <command> [options]
+  ai-thread-stitch --demo
+  ai-thread-stitch --help
+  ai-thread-stitch --version
 
 Commands:
   init                       Create atlas DB & auto-discover local agents
@@ -30,7 +30,7 @@ Commands:
   mcp                        Start stdio MCP server (redacted, scope-lockable)
 
 Options:
-  --atlas <dir>              Atlas storage directory (default: ~/.chatatlas)
+  --atlas <dir>              Atlas storage directory (default: ~/.ai-thread-stitch; reads legacy ~/.chatatlas if present)
   --account <tag>            Account label for import or query filtering
   --scope <tag>              Hard lock account scope (for mcp)
   --source <type>            Source format: ${VALID_SOURCES.join('|')}

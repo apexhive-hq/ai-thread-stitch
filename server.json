@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.apexhive-hq/chatatlas",
-  "title": "chatatlas",
+  "name": "io.github.apexhive-hq/ai-thread-stitch",
+  "title": "ai-thread-stitch",
   "description": "Local-first cross-AI search, A->B->C->A topic stitching, and zero-leak stdio MCP server.",
   "repository": {
-    "url": "https://github.com/apexhive-hq/chatatlas",
+    "url": "https://github.com/apexhive-hq/ai-thread-stitch",
     "source": "github"
   },
   "version": "1.0.0",
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "chatatlas",
+      "identifier": "ai-thread-stitch",
       "version": "1.0.0",
       "transport": {
         "type": "stdio"
